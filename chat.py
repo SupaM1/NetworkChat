@@ -6,11 +6,6 @@ import threading
 #Define listen
 def listen():
 
-    #Prints heading
-    print("=" * 30)
-    print("LISTENER".center(30))
-    print("=" * 30)
-    print()
 
     listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM) #Define the socket as listener
     listener.bind (("0.0.0.0",  5000)) #Reserve the port on my computer
@@ -33,11 +28,6 @@ def listen():
 
 #Define talk
 def talk():
-    #Prints heading
-    print("=" * 30)
-    print("TALKER".center(30))
-    print("=" * 30)
-    print()
 
     Receiver = sys.argv[1]
     while True:
