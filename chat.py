@@ -12,7 +12,6 @@ def listen():
     listener.listen() #listen for new messages
 
 
-    print("New Messages:") #Write a heading to show where the new messages will appear
     while True:
         connection, address = listener.accept() #Establish the connection and get the details of it
         message = connection.recv(1024) #Listen for messages on the connection that was just established using the details just gathered
@@ -23,7 +22,7 @@ def listen():
         except OSError:
             DeviceName = address[0]
 
-        print(f'{DeviceName}:{message.decode()}') #print the IP address and then a colon followed by the message (that has just been decoded)
+        print(f'\n{DeviceName}:{message.decode()}') #print the IP address and then a colon followed by the message (that has just been decoded)
         connection.close()
 
 #Define talk
