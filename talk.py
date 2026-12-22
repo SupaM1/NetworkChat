@@ -1,11 +1,12 @@
 import socket
+import sys
 #Prints heading
 print("=" * 30)
 print("TALKER".center(30))
 print("=" * 30)
 print()
 
-Receiver = input("Recipient's IP: ")
+Receiver = sys.argv[1]
 while True:
     message = input("You:")
     Speaker = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
