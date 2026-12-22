@@ -8,9 +8,5 @@ Write-Output "Available Clients:"
 #Write-Output(list of clients)
 
 $ReceiverIP = Read-Host "Recipient's IP"
-#Launch Talk and Listen
-if ((Get-NetTCPConnection -LocalPort 5000 -State Listen -ErrorAction SilentlyContinue)) {
-    Write-Host "ERROR: Listener window already open" -ForegroundColor Red
-} else {Start-Process python3 -ArgumentList "listen.py"}
-
-Start-Process python3 -ArgumentList "talk.py $ReceiverIP"
+#Launch Chat
+Start-Process python3 -ArgumentList "chat.py $ReceiverIP"
