@@ -1,6 +1,9 @@
+#Import libraries
 import socket
 import sys
 import threading
+
+#Define listen
 def listen():
 
     #Prints heading
@@ -28,6 +31,7 @@ def listen():
         print(f'{DeviceName}:{message.decode()}') #print the IP address and then a colon followed by the message (that has just been decoded)
         connection.close()
 
+#Define talk
 def talk():
     #Prints heading
     print("=" * 30)
@@ -42,3 +46,4 @@ def talk():
         Speaker.connect((Receiver, 5000))
         Speaker.sendall(message.encode()) 
         Speaker.close()
+
