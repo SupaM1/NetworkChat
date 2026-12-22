@@ -47,3 +47,6 @@ def talk():
         Speaker.sendall(message.encode()) 
         Speaker.close()
 
+#Start Listener
+threading.Thread(target=listen, daemon=True).start() #Start listening function
+talk()
