@@ -2,7 +2,6 @@ import socket
 import sys
 import threading
 def listen():
-    import socket #Import socket library
 
     #Prints heading
     print("=" * 30)
@@ -30,8 +29,6 @@ def listen():
         connection.close()
 
 def talk():
-    import socket
-    import sys
     #Prints heading
     print("=" * 30)
     print("TALKER".center(30))
