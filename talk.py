@@ -1,4 +1,10 @@
 import socket
+#Prints heading
+print("=" * 30)
+print("TALKER".center(30))
+print("=" * 30)
+print()
+
 Receiver = input("Recipient's IP: ")
 while True:
     message = input("You:")
