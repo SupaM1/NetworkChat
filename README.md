@@ -3,6 +3,9 @@
 ## Purpose
 The purpose of NetworkChat is to allow users to send messages to the terminal of other devices on the local network.
 
+
+## Features
+**New!** NetworkChat launcher now discovers other devices on network currently running it.
 ## Limitations
 
 Note: **Messages ARE NOT encrypted!**
