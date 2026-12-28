@@ -1,6 +1,7 @@
 Set-Location $PSScriptRoot
 Write-Output "Installing NetworkChat..."
-
+Write-Output "Installing Dependencies...."
+python3 -m pip install prompt_toolkit
 if (-not(Test-Path "Messages")) {
     Write-Output "Creating Messages directory..."
     mkdir Messages
