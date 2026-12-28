@@ -10,4 +10,4 @@ discoverer.bind (("0.0.0.0",  5001))
 
 while True:
     data, address = discoverer.recvfrom(1024)
-    print(address[0].decode)
+    print(data.decode(), address[0])
