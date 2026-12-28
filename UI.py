@@ -28,5 +28,11 @@ Layout(screen, focused_element=typing)
 def quit_app(event):
     event.app.exit()
 
+#Programming send button
+def send_button(buffer):
+    messages.text += f"You: {typing.text}\n"
+
+typing.accept_handler = send_button
+
 #Putting EVERYthing together
 Application(layout=Layout(screen, focused_element=typing), key_bindings=keys, full_screen=True).run()
