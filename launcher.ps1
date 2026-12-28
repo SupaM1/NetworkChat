@@ -7,7 +7,7 @@ function WelcomeMessage {
     Write-Output "Your IP:" $IP
     Write-Output "Try 127.0.0.1 as your IP address to message yourself."
     Write-Output "Available Clients:"
-    #Write-Output(list of clients)
+    python3 discovery.py
 }
 
 if ($IsMacOS -eq "True")  { #If on MacOS
