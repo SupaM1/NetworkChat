@@ -14,6 +14,6 @@ Note: **Messages ARE NOT encrypted!**
 
 ## Usage
 1. Download repository
-2. Run Installer.ps1 for the first time. If on mac answer "n" to "Launch NetworkChat? [y/n]" 
+2. Run Installer.ps1 for the first time. If on Mac answer "n" to "Launch NetworkChat? [y/n]" 
 3. If on Windows, run launcher.ps1. Otherwise, run `python3 ChatUI.py [other device's IP address]`.
 4. Ensure that both devices have NetworkChat running.
