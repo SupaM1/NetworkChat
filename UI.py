@@ -3,6 +3,11 @@ from prompt_toolkit import Application
 from prompt_toolkit.key_binding import KeyBindings
 from prompt_toolkit.layout import Layout, HSplit, Window, FormattedTextControl, WindowAlign, VSplit
 from prompt_toolkit.widgets import TextArea
+import socket
+import sys
+
+#Fetch Reciver variable from launcher.ps1
+Receiver = sys.argv[1]
 
 #Create Sections
 keys = KeyBindings()
@@ -30,7 +35,13 @@ def quit_app(event):
 
 #Programming send button
 def send_button(buffer):
+    message = typing.text
+    Speaker = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    Speaker.connect((Receiver, 5000))
+    Speaker.sendall(message.encode()) 
+    Speaker.close()
     messages.text += f"You: {typing.text}\n"
+    
 
 typing.accept_handler = send_button
 
