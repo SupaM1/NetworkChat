@@ -9,4 +9,4 @@ Write-Output "Available Clients:"
 
 $ReceiverIP = Read-Host "Recipient's IP"
 #Launch Chat
-Start-Process python3 -ArgumentList "UI.py $ReceiverIP"
+Start-Process python3 -ArgumentList "ChatUI.py $ReceiverIP"
