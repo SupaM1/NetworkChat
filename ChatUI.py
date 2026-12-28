@@ -18,7 +18,7 @@ title = Window(FormattedTextControl("NetworkChat"), height=1, align=WindowAlign.
 top = Window(height=1, char="=")
 bottom = Window(height=1, char="-")
 messages = TextArea(read_only=True)
-    #Compose Bar
+#Compose Bar
 typing = TextArea(height=1, multiline=False)
 #TypingHeader
 label = Window(FormattedTextControl("---- New Message: "), dont_extend_width=True)
@@ -34,6 +34,8 @@ Layout(screen, focused_element=typing)
 @keys.add("c-c")
 def quit_app(event):
     event.app.exit()
+
+#Listen for other devices
 def listen():
     listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM) #Define the socket as listener
     listener.bind (("0.0.0.0",  5000)) #Reserve the port on my computer
