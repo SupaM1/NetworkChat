@@ -5,6 +5,7 @@ from prompt_toolkit.layout import Layout, HSplit, Window, FormattedTextControl, 
 from prompt_toolkit.widgets import TextArea
 import socket
 import sys
+import threading
 
 #Fetch Reciver variable from launcher.ps1
 Receiver = sys.argv[1]
@@ -32,6 +33,24 @@ Layout(screen, focused_element=typing)
 @keys.add("c-c")
 def quit_app(event):
     event.app.exit()
+def listen():
+    listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM) #Define the socket as listener
+    listener.bind (("0.0.0.0",  5000)) #Reserve the port on my computer
+    listener.listen() #listen for new messages
+
+    while True:
+        connection, address = listener.accept() #Establish the connection and get the details of it
+        message = connection.recv(1024) #Listen for messages on the connection that was just established using the details just gathered
+
+        #Fetch Device Name
+        try:
+            DeviceName = socket.gethostbyaddr(address[0])[0]
+        except OSError:
+            DeviceName = address[0]
+
+        messages.text += f'{DeviceName}:{message.decode()}\n' #print the IP address and then a colon followed by the message (that has just been decoded)
+        connection.close()
+        app.invalidate()
 
 #Programming send button
 def send_button(buffer):
@@ -46,4 +65,6 @@ def send_button(buffer):
 typing.accept_handler = send_button
 
 #Putting EVERYthing together
-Application(layout=Layout(screen, focused_element=typing), key_bindings=keys, full_screen=True).run()
+app = Application(layout=Layout(screen, focused_element=typing), key_bindings=keys, full_screen=True)
+threading.Thread(target=listen, daemon=True).start() #Start listening function
+app.run()
