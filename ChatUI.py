@@ -6,6 +6,7 @@ from prompt_toolkit.widgets import TextArea
 import socket
 import sys
 import threading
+import time
 
 #Fetch Reciver variable from launcher.ps1
 Receiver = sys.argv[1]
@@ -51,7 +52,20 @@ def listen():
         messages.text += f'{DeviceName}:{message.decode()}\n' #print the IP address and then a colon followed by the message (that has just been decoded)
         connection.close()
         app.invalidate()
+def announcement():
+    #import dependencies
+    import socket
+    import time
 
+    #Open Socket
+    announcer = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    announcer.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+
+
+    #Send
+    while True:
+        announcer.sendto(socket.gethostname().encode(),("255.255.255.255", 5001))
+        time.sleep(1)
 #Programming send button
 def send_button(buffer):
     message = typing.text
@@ -67,4 +81,5 @@ typing.accept_handler = send_button
 #Putting EVERYthing together
 app = Application(layout=Layout(screen, focused_element=typing), key_bindings=keys, full_screen=True)
 threading.Thread(target=listen, daemon=True).start() #Start listening function
+threading.Thread(target=announcement, daemon=True).start()
 app.run()
