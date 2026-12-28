@@ -4,7 +4,6 @@
 The purpose of NetworkChat is to allow users to send messages to the terminal of other devices on the local network.
 
 ## Limitations
-The launcher (launcher.ps1) only runs on Windows.
 
 Note: **Messages ARE NOT encrypted!**
 
